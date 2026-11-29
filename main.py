@@ -389,30 +389,63 @@
 
 # Program 2: Household Electricity Bills
 
-households = [
-    {"name": "Ali", "units_used": 85},
-    {"name": "Sara", "units_used": 240},
-    {"name": "Ahmed", "units_used": 410}
+# households = [
+#     {"name": "Ali", "units_used": 85},
+#     {"name": "Sara", "units_used": 240},
+#     {"name": "Ahmed", "units_used": 410}
+# ]
+
+
+# def calculate_bill(units):
+#     if units <= 100:
+#         rate = 12
+#     elif units <= 300:
+#         rate = 18
+#     else:
+#         rate = 25
+
+#     return units * rate
+
+
+# for household in households:
+#     bill = calculate_bill(household["units_used"])
+#     print(
+#         f"{household['name']} used {household['units_used']} units "
+#         f"and owes Rs. {bill}."
+#     )
+
+# Program 3: IT Support Ticket Priorities
+
+support_tickets = [
+    {"ticket_id": 101, "customer": "Mina", "issue": "Cannot log in", "urgency": 9},
+    {"ticket_id": 102, "customer": "Omar", "issue": "Printer is slow", "urgency": 4},
+    {"ticket_id": 103, "customer": "Zara", "issue": "App keeps closing", "urgency": 7}
 ]
 
 
-def calculate_bill(units):
-    if units <= 100:
-        rate = 12
-    elif units <= 300:
-        rate = 18
+def get_priority(urgency):
+    if urgency >= 8:
+        return "High"
+    elif urgency >= 5:
+        return "Medium"
     else:
-        rate = 25
-
-    return units * rate
+        return "Low"
 
 
-for household in households:
-    bill = calculate_bill(household["units_used"])
+high_priority_count = 0
+
+for ticket in support_tickets:
+    priority = get_priority(ticket["urgency"])
+
+    if priority == "High":
+        high_priority_count += 1
+
     print(
-        f"{household['name']} used {household['units_used']} units "
-        f"and owes Rs. {bill}."
+        f"Ticket {ticket['ticket_id']} for {ticket['customer']}: "
+        f"{ticket['issue']} - {priority} priority"
     )
+
+print(f"High-priority tickets: {high_priority_count}")
 
 
 
