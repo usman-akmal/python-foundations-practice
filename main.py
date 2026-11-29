@@ -336,50 +336,56 @@
 # json_string = json.dumps(new_employee)
 # print(json_string)
 
-import json
+# import json
 
-api_response = '{"status": "delivered", "shipment": {"tracking_id": 8842, "distance": 320}}'
+# api_response = '{"status": "delivered", "shipment": {"tracking_id": 8842, "distance": 320}}'
 
-parsed_data = json.loads(api_response)
+# parsed_data = json.loads(api_response)
 
-print(
-    f"Status: {parsed_data['status']}, "
-    f"Tracking ID: {parsed_data['shipment']['tracking_id']}, "
-    f"Distance: {parsed_data['shipment']['distance']} km"
-)
+# print(
+#     f"Status: {parsed_data['status']}, "
+#     f"Tracking ID: {parsed_data['shipment']['tracking_id']}, "
+#     f"Distance: {parsed_data['shipment']['distance']} km"
+# )
 
-new_driver = {
-    "name": "Bilal",
-    "is_available": True
-}
+# new_driver = {
+#     "name": "Bilal",
+#     "is_available": True
+# }
 
-json_string = json.dumps(new_driver)
-print(json_string)
-
-
+# json_string = json.dumps(new_driver)
+# print(json_string)
 
 
+# Program 1: Library Book Loans
+
+books = [
+    {"title": "The Hobbit", "copies": 2},
+    {"title": "Charlotte's Web", "copies": 1},
+    {"title": "Matilda", "copies": 0}
+]
+
+borrow_requests = ["The Hobbit", "Matilda", "Unknown Book"]
 
 
-    
+def borrow_book(book_title):
+    for book in books:
+        if book["title"] == book_title:
+            if book["copies"] > 0:
+                book["copies"] -= 1
+                return f"{book_title} borrowed successfully."
+            else:
+                return f"{book_title} is currently unavailable."
+
+    return f"{book_title} was not found in the library."
 
 
+for requested_book in borrow_requests:
+    print(borrow_book(requested_book))
 
-
-
-
-
-    
-
-
-
-
-
-
-
-
- 
-
+print("\nBooks remaining:")
+for book in books:
+    print(f"{book['title']}: {book['copies']} copies")
 
 
 
