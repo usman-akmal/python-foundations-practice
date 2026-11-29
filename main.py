@@ -359,33 +359,60 @@
 
 # Program 1: Library Book Loans
 
-books = [
-    {"title": "The Hobbit", "copies": 2},
-    {"title": "Charlotte's Web", "copies": 1},
-    {"title": "Matilda", "copies": 0}
+# books = [
+#     {"title": "The Hobbit", "copies": 2},
+#     {"title": "Charlotte's Web", "copies": 1},
+#     {"title": "Matilda", "copies": 0}
+# ]
+
+# borrow_requests = ["The Hobbit", "Matilda", "Unknown Book"]
+
+
+# def borrow_book(book_title):
+#     for book in books:
+#         if book["title"] == book_title:
+#             if book["copies"] > 0:
+#                 book["copies"] -= 1
+#                 return f"{book_title} borrowed successfully."
+#             else:
+#                 return f"{book_title} is currently unavailable."
+
+#     return f"{book_title} was not found in the library."
+
+
+# for requested_book in borrow_requests:
+#     print(borrow_book(requested_book))
+
+# print("\nBooks remaining:")
+# for book in books:
+#     print(f"{book['title']}: {book['copies']} copies")
+
+# Program 2: Household Electricity Bills
+
+households = [
+    {"name": "Ali", "units_used": 85},
+    {"name": "Sara", "units_used": 240},
+    {"name": "Ahmed", "units_used": 410}
 ]
 
-borrow_requests = ["The Hobbit", "Matilda", "Unknown Book"]
+
+def calculate_bill(units):
+    if units <= 100:
+        rate = 12
+    elif units <= 300:
+        rate = 18
+    else:
+        rate = 25
+
+    return units * rate
 
 
-def borrow_book(book_title):
-    for book in books:
-        if book["title"] == book_title:
-            if book["copies"] > 0:
-                book["copies"] -= 1
-                return f"{book_title} borrowed successfully."
-            else:
-                return f"{book_title} is currently unavailable."
-
-    return f"{book_title} was not found in the library."
-
-
-for requested_book in borrow_requests:
-    print(borrow_book(requested_book))
-
-print("\nBooks remaining:")
-for book in books:
-    print(f"{book['title']}: {book['copies']} copies")
+for household in households:
+    bill = calculate_bill(household["units_used"])
+    print(
+        f"{household['name']} used {household['units_used']} units "
+        f"and owes Rs. {bill}."
+    )
 
 
 
