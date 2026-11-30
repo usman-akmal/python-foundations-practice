@@ -447,50 +447,102 @@
 
 # print(f"High-priority tickets: {high_priority_count}")
 
+# import json
+
+
+# runner_response = (
+#     '{"status": "success", "race": "Python Marathon Live", '
+#     '"runners": ['
+#     '{"name": "Usman", "bib": 101, "age": 22, "checked_in": false}, '
+#     '{"name": "Sara", "bib": 102, "age": 16, "checked_in": false}, '
+#     '{"name": "Ahmed", "bib": 103, "age": 31, "checked_in": true}'
+#     ']}'
+# )
+# runner_data = json.loads(runner_response)
+
+
+# def check_runner_category(age):
+#     if age < 18:
+#         return "Junior"
+#     elif age <= 39:
+#         return "Adult"
+#     else:
+#         return "Veteran"
+
+
+# checked_in_count = 0
+
+# print(f"{runner_data['race']} - Runner Check-in")
+
+# for runner in runner_data["runners"]:
+#     category = check_runner_category(runner["age"])
+
+#     if runner["checked_in"]:
+#         status = "Already checked in"
+#         checked_in_count += 1
+#     else:
+#         runner["checked_in"] = True
+#         status = "Checked in successfully"
+#         checked_in_count += 1
+
+#     print(
+#         f"BIB {runner['bib']} - {runner['name']} "
+#         f"({category}): {status}"
+#     )
+
+# print(f"Total runners checked in: {checked_in_count}")
+
 import json
 
 
-runner_response = (
+results_response = (
     '{"status": "success", "race": "Python Marathon Live", '
-    '"runners": ['
-    '{"name": "Usman", "bib": 101, "age": 22, "checked_in": false}, '
-    '{"name": "Sara", "bib": 102, "age": 16, "checked_in": false}, '
-    '{"name": "Ahmed", "bib": 103, "age": 31, "checked_in": true}'
+    '"results": ['
+    '{"name": "Usman", "finish_seconds": 2520}, '
+    '{"name": "Sara", "finish_seconds": 2880}, '
+    '{"name": "Ahmed", "finish_seconds": 2340}, '
+    '{"name": "Mina", "finish_seconds": 2700}'
     ']}'
 )
-runner_data = json.loads(runner_response)
+results_data = json.loads(results_response)
 
 
-def check_runner_category(age):
-    if age < 18:
-        return "Junior"
-    elif age <= 39:
-        return "Adult"
+def format_finish_time(total_seconds):
+    minutes = total_seconds // 60
+    seconds = total_seconds % 60
+    return f"{minutes}:{seconds:02d}"
+
+
+def get_performance_label(total_seconds):
+    if total_seconds < 2400:
+        return "Excellent"
+    elif total_seconds < 2700:
+        return "Good"
     else:
-        return "Veteran"
+        return "Finished"
 
 
-checked_in_count = 0
+ranked_results = sorted(
+    results_data["results"],
+    key=lambda result: result["finish_seconds"]
+)
 
-print(f"{runner_data['race']} - Runner Check-in")
+print(f"{results_data['race']} - Race Results")
 
-for runner in runner_data["runners"]:
-    category = check_runner_category(runner["age"])
-
-    if runner["checked_in"]:
-        status = "Already checked in"
-        checked_in_count += 1
-    else:
-        runner["checked_in"] = True
-        status = "Checked in successfully"
-        checked_in_count += 1
+for position, result in enumerate(ranked_results, start=1):
+    finish_time = format_finish_time(result["finish_seconds"])
+    performance = get_performance_label(result["finish_seconds"])
 
     print(
-        f"BIB {runner['bib']} - {runner['name']} "
-        f"({category}): {status}"
+        f"{position}. {result['name']} - {finish_time} "
+        f"({performance})"
     )
 
-print(f"Total runners checked in: {checked_in_count}")
+winner = ranked_results[0]
+print(
+    f"\nWinner: {winner['name']} "
+    f"with a time of {format_finish_time(winner['finish_seconds'])}"
+)
 
 
 
