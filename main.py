@@ -416,36 +416,81 @@
 
 # Program 3: IT Support Ticket Priorities
 
-support_tickets = [
-    {"ticket_id": 101, "customer": "Mina", "issue": "Cannot log in", "urgency": 9},
-    {"ticket_id": 102, "customer": "Omar", "issue": "Printer is slow", "urgency": 4},
-    {"ticket_id": 103, "customer": "Zara", "issue": "App keeps closing", "urgency": 7}
-]
+# support_tickets = [
+#     {"ticket_id": 101, "customer": "Mina", "issue": "Cannot log in", "urgency": 9},
+#     {"ticket_id": 102, "customer": "Omar", "issue": "Printer is slow", "urgency": 4},
+#     {"ticket_id": 103, "customer": "Zara", "issue": "App keeps closing", "urgency": 7}
+# ]
 
 
-def get_priority(urgency):
-    if urgency >= 8:
-        return "High"
-    elif urgency >= 5:
-        return "Medium"
+# def get_priority(urgency):
+#     if urgency >= 8:
+#         return "High"
+#     elif urgency >= 5:
+#         return "Medium"
+#     else:
+#         return "Low"
+
+
+# high_priority_count = 0
+
+# for ticket in support_tickets:
+#     priority = get_priority(ticket["urgency"])
+
+#     if priority == "High":
+#         high_priority_count += 1
+
+#     print(
+#         f"Ticket {ticket['ticket_id']} for {ticket['customer']}: "
+#         f"{ticket['issue']} - {priority} priority"
+#     )
+
+# print(f"High-priority tickets: {high_priority_count}")
+
+import json
+
+
+runner_response = (
+    '{"status": "success", "race": "Python Marathon Live", '
+    '"runners": ['
+    '{"name": "Usman", "bib": 101, "age": 22, "checked_in": false}, '
+    '{"name": "Sara", "bib": 102, "age": 16, "checked_in": false}, '
+    '{"name": "Ahmed", "bib": 103, "age": 31, "checked_in": true}'
+    ']}'
+)
+runner_data = json.loads(runner_response)
+
+
+def check_runner_category(age):
+    if age < 18:
+        return "Junior"
+    elif age <= 39:
+        return "Adult"
     else:
-        return "Low"
+        return "Veteran"
 
 
-high_priority_count = 0
+checked_in_count = 0
 
-for ticket in support_tickets:
-    priority = get_priority(ticket["urgency"])
+print(f"{runner_data['race']} - Runner Check-in")
 
-    if priority == "High":
-        high_priority_count += 1
+for runner in runner_data["runners"]:
+    category = check_runner_category(runner["age"])
+
+    if runner["checked_in"]:
+        status = "Already checked in"
+        checked_in_count += 1
+    else:
+        runner["checked_in"] = True
+        status = "Checked in successfully"
+        checked_in_count += 1
 
     print(
-        f"Ticket {ticket['ticket_id']} for {ticket['customer']}: "
-        f"{ticket['issue']} - {priority} priority"
+        f"BIB {runner['bib']} - {runner['name']} "
+        f"({category}): {status}"
     )
 
-print(f"High-priority tickets: {high_priority_count}")
+print(f"Total runners checked in: {checked_in_count}")
 
 
 
