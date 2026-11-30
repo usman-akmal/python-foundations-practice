@@ -492,57 +492,107 @@
 
 # print(f"Total runners checked in: {checked_in_count}")
 
+# import json
+
+
+# results_response = (
+#     '{"status": "success", "race": "Python Marathon Live", '
+#     '"results": ['
+#     '{"name": "Usman", "finish_seconds": 2520}, '
+#     '{"name": "Sara", "finish_seconds": 2880}, '
+#     '{"name": "Ahmed", "finish_seconds": 2340}, '
+#     '{"name": "Mina", "finish_seconds": 2700}'
+#     ']}'
+# )
+# results_data = json.loads(results_response)
+
+
+# def format_finish_time(total_seconds):
+#     minutes = total_seconds // 60
+#     seconds = total_seconds % 60
+#     return f"{minutes}:{seconds:02d}"
+
+
+# def get_performance_label(total_seconds):
+#     if total_seconds < 2400:
+#         return "Excellent"
+#     elif total_seconds < 2700:
+#         return "Good"
+#     else:
+#         return "Finished"
+
+
+# ranked_results = sorted(
+#     results_data["results"],
+#     key=lambda result: result["finish_seconds"]
+# )
+
+# print(f"{results_data['race']} - Race Results")
+
+# for position, result in enumerate(ranked_results, start=1):
+#     finish_time = format_finish_time(result["finish_seconds"])
+#     performance = get_performance_label(result["finish_seconds"])
+
+#     print(
+#         f"{position}. {result['name']} - {finish_time} "
+#         f"({performance})"
+#     )
+
+# winner = ranked_results[0]
+# print(
+#     f"\nWinner: {winner['name']} "
+#     f"with a time of {format_finish_time(winner['finish_seconds'])}"
+# )
+
 import json
 
 
-results_response = (
+volunteer_response = (
     '{"status": "success", "race": "Python Marathon Live", '
-    '"results": ['
-    '{"name": "Usman", "finish_seconds": 2520}, '
-    '{"name": "Sara", "finish_seconds": 2880}, '
-    '{"name": "Ahmed", "finish_seconds": 2340}, '
-    '{"name": "Mina", "finish_seconds": 2700}'
+    '"shifts": ['
+    '{"name": "Registration Desk", "capacity": 2, "assigned": []}, '
+    '{"name": "Water Station", "capacity": 3, "assigned": []}, '
+    '{"name": "Finish Line", "capacity": 2, "assigned": []}'
+    '], '
+    '"requests": ['
+    '{"name": "Aisha", "preferred_shift": "Registration Desk"}, '
+    '{"name": "Bilal", "preferred_shift": "Water Station"}, '
+    '{"name": "Zara", "preferred_shift": "Finish Line"}, '
+    '{"name": "Omar", "preferred_shift": "Registration Desk"}, '
+    '{"name": "Hina", "preferred_shift": "Water Station"}, '
+    '{"name": "Daniyal", "preferred_shift": "Medical Desk"}'
     ']}'
 )
-results_data = json.loads(results_response)
+volunteer_data = json.loads(volunteer_response)
 
 
-def format_finish_time(total_seconds):
-    minutes = total_seconds // 60
-    seconds = total_seconds % 60
-    return f"{minutes}:{seconds:02d}"
+def assign_volunteer(request):
+    for shift in volunteer_data["shifts"]:
+        if shift["name"] != request["preferred_shift"]:
+            continue
+
+        if len(shift["assigned"]) < shift["capacity"]:
+            shift["assigned"].append(request["name"])
+            return f"Assigned to {shift['name']}"
+
+        return f"{shift['name']} is full"
+
+    return "Preferred shift was not found"
 
 
-def get_performance_label(total_seconds):
-    if total_seconds < 2400:
-        return "Excellent"
-    elif total_seconds < 2700:
-        return "Good"
-    else:
-        return "Finished"
+print(f"{volunteer_data['race']} - Volunteer Assignments")
 
+for request in volunteer_data["requests"]:
+    assignment_status = assign_volunteer(request)
+    print(f"{request['name']}: {assignment_status}")
 
-ranked_results = sorted(
-    results_data["results"],
-    key=lambda result: result["finish_seconds"]
-)
-
-print(f"{results_data['race']} - Race Results")
-
-for position, result in enumerate(ranked_results, start=1):
-    finish_time = format_finish_time(result["finish_seconds"])
-    performance = get_performance_label(result["finish_seconds"])
-
+print("\nShift summary:")
+for shift in volunteer_data["shifts"]:
+    names = ", ".join(shift["assigned"]) if shift["assigned"] else "No volunteers"
     print(
-        f"{position}. {result['name']} - {finish_time} "
-        f"({performance})"
+        f"{shift['name']} "
+        f"({len(shift['assigned'])}/{shift['capacity']}): {names}"
     )
-
-winner = ranked_results[0]
-print(
-    f"\nWinner: {winner['name']} "
-    f"with a time of {format_finish_time(winner['finish_seconds'])}"
-)
 
 
 
