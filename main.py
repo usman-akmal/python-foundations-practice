@@ -544,54 +544,108 @@
 #     f"with a time of {format_finish_time(winner['finish_seconds'])}"
 # )
 
+# import json
+
+
+# volunteer_response = (
+#     '{"status": "success", "race": "Python Marathon Live", '
+#     '"shifts": ['
+#     '{"name": "Registration Desk", "capacity": 2, "assigned": []}, '
+#     '{"name": "Water Station", "capacity": 3, "assigned": []}, '
+#     '{"name": "Finish Line", "capacity": 2, "assigned": []}'
+#     '], '
+#     '"requests": ['
+#     '{"name": "Aisha", "preferred_shift": "Registration Desk"}, '
+#     '{"name": "Bilal", "preferred_shift": "Water Station"}, '
+#     '{"name": "Zara", "preferred_shift": "Finish Line"}, '
+#     '{"name": "Omar", "preferred_shift": "Registration Desk"}, '
+#     '{"name": "Hina", "preferred_shift": "Water Station"}, '
+#     '{"name": "Daniyal", "preferred_shift": "Medical Desk"}'
+#     ']}'
+# )
+# volunteer_data = json.loads(volunteer_response)
+
+
+# def assign_volunteer(request):
+#     for shift in volunteer_data["shifts"]:
+#         if shift["name"] != request["preferred_shift"]:
+#             continue
+
+#         if len(shift["assigned"]) < shift["capacity"]:
+#             shift["assigned"].append(request["name"])
+#             return f"Assigned to {shift['name']}"
+
+#         return f"{shift['name']} is full"
+
+#     return "Preferred shift was not found"
+
+
+# print(f"{volunteer_data['race']} - Volunteer Assignments")
+
+# for request in volunteer_data["requests"]:
+#     assignment_status = assign_volunteer(request)
+#     print(f"{request['name']}: {assignment_status}")
+
+# print("\nShift summary:")
+# for shift in volunteer_data["shifts"]:
+#     names = ", ".join(shift["assigned"]) if shift["assigned"] else "No volunteers"
+#     print(
+#         f"{shift['name']} "
+#         f"({len(shift['assigned'])}/{shift['capacity']}): {names}"
+#     )
+
 import json
 
 
-volunteer_response = (
+medical_response = (
     '{"status": "success", "race": "Python Marathon Live", '
-    '"shifts": ['
-    '{"name": "Registration Desk", "capacity": 2, "assigned": []}, '
-    '{"name": "Water Station", "capacity": 3, "assigned": []}, '
-    '{"name": "Finish Line", "capacity": 2, "assigned": []}'
+    '"aid_stations": ['
+    '{"location": "Start Line", "capacity": 5, "occupied": 1}, '
+    '{"location": "Midpoint", "capacity": 4, "occupied": 4}, '
+    '{"location": "Finish Line", "capacity": 6, "occupied": 2}'
     '], '
     '"requests": ['
-    '{"name": "Aisha", "preferred_shift": "Registration Desk"}, '
-    '{"name": "Bilal", "preferred_shift": "Water Station"}, '
-    '{"name": "Zara", "preferred_shift": "Finish Line"}, '
-    '{"name": "Omar", "preferred_shift": "Registration Desk"}, '
-    '{"name": "Hina", "preferred_shift": "Water Station"}, '
-    '{"name": "Daniyal", "preferred_shift": "Medical Desk"}'
+    '{"runner": "Usman", "location": "Start Line", "problem": "Minor cramp"}, '
+    '{"runner": "Sara", "location": "Midpoint", "problem": "Dehydration"}, '
+    '{"runner": "Ahmed", "location": "Finish Line", "problem": "Ankle pain"}, '
+    '{"runner": "Mina", "location": "Midpoint", "problem": "Dizziness"}, '
+    '{"runner": "Bilal", "location": "Medical Tent", "problem": "Headache"}'
     ']}'
 )
-volunteer_data = json.loads(volunteer_response)
+medical_data = json.loads(medical_response)
 
 
-def assign_volunteer(request):
-    for shift in volunteer_data["shifts"]:
-        if shift["name"] != request["preferred_shift"]:
+def get_assistance_status(request):
+    for station in medical_data["aid_stations"]:
+        if station["location"] != request["location"]:
             continue
 
-        if len(shift["assigned"]) < shift["capacity"]:
-            shift["assigned"].append(request["name"])
-            return f"Assigned to {shift['name']}"
+        if station["occupied"] < station["capacity"]:
+            station["occupied"] += 1
+            return f"Admitted at {station['location']}"
+        else:
+            return f"{station['location']} is currently full"
 
-        return f"{shift['name']} is full"
-
-    return "Preferred shift was not found"
+    return "Requested medical station was not found"
 
 
-print(f"{volunteer_data['race']} - Volunteer Assignments")
+print(f"{medical_data['race']} - Medical Assistance")
 
-for request in volunteer_data["requests"]:
-    assignment_status = assign_volunteer(request)
-    print(f"{request['name']}: {assignment_status}")
-
-print("\nShift summary:")
-for shift in volunteer_data["shifts"]:
-    names = ", ".join(shift["assigned"]) if shift["assigned"] else "No volunteers"
+for request in medical_data["requests"]:
+    status = get_assistance_status(request)
     print(
-        f"{shift['name']} "
-        f"({len(shift['assigned'])}/{shift['capacity']}): {names}"
+        f"{request['runner']} ({request['problem']}): "
+        f"{status}"
+    )
+
+print("\nAid station summary:")
+for station in medical_data["aid_stations"]:
+    available = station["capacity"] - station["occupied"]
+
+    print(
+        f"{station['location']} "
+        f"({station['occupied']}/{station['capacity']} occupied, "
+        f"{available} spaces available)"
     )
 
 
