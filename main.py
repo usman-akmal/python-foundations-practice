@@ -594,59 +594,202 @@
 #         f"({len(shift['assigned'])}/{shift['capacity']}): {names}"
 #     )
 
-import json
+# import json
 
 
-medical_response = (
-    '{"status": "success", "race": "Python Marathon Live", '
-    '"aid_stations": ['
-    '{"location": "Start Line", "capacity": 5, "occupied": 1}, '
-    '{"location": "Midpoint", "capacity": 4, "occupied": 4}, '
-    '{"location": "Finish Line", "capacity": 6, "occupied": 2}'
-    '], '
-    '"requests": ['
-    '{"runner": "Usman", "location": "Start Line", "problem": "Minor cramp"}, '
-    '{"runner": "Sara", "location": "Midpoint", "problem": "Dehydration"}, '
-    '{"runner": "Ahmed", "location": "Finish Line", "problem": "Ankle pain"}, '
-    '{"runner": "Mina", "location": "Midpoint", "problem": "Dizziness"}, '
-    '{"runner": "Bilal", "location": "Medical Tent", "problem": "Headache"}'
-    ']}'
-)
-medical_data = json.loads(medical_response)
+# medical_response = (
+#     '{"status": "success", "race": "Python Marathon Live", '
+#     '"aid_stations": ['
+#     '{"location": "Start Line", "capacity": 5, "occupied": 1}, '
+#     '{"location": "Midpoint", "capacity": 4, "occupied": 4}, '
+#     '{"location": "Finish Line", "capacity": 6, "occupied": 2}'
+#     '], '
+#     '"requests": ['
+#     '{"runner": "Usman", "location": "Start Line", "problem": "Minor cramp"}, '
+#     '{"runner": "Sara", "location": "Midpoint", "problem": "Dehydration"}, '
+#     '{"runner": "Ahmed", "location": "Finish Line", "problem": "Ankle pain"}, '
+#     '{"runner": "Mina", "location": "Midpoint", "problem": "Dizziness"}, '
+#     '{"runner": "Bilal", "location": "Medical Tent", "problem": "Headache"}'
+#     ']}'
+# )
+# medical_data = json.loads(medical_response)
 
 
-def get_assistance_status(request):
-    for station in medical_data["aid_stations"]:
-        if station["location"] != request["location"]:
-            continue
+# def get_assistance_status(request):
+#     for station in medical_data["aid_stations"]:
+#         if station["location"] != request["location"]:
+#             continue
 
-        if station["occupied"] < station["capacity"]:
-            station["occupied"] += 1
-            return f"Admitted at {station['location']}"
+#         if station["occupied"] < station["capacity"]:
+#             station["occupied"] += 1
+#             return f"Admitted at {station['location']}"
+#         else:
+#             return f"{station['location']} is currently full"
+
+#     return "Requested medical station was not found"
+
+
+# print(f"{medical_data['race']} - Medical Assistance")
+
+# for request in medical_data["requests"]:
+#     status = get_assistance_status(request)
+#     print(
+#         f"{request['runner']} ({request['problem']}): "
+#         f"{status}"
+#     )
+
+# print("\nAid station summary:")
+# for station in medical_data["aid_stations"]:
+#     available = station["capacity"] - station["occupied"]
+
+#     print(
+#         f"{station['location']} "
+#         f"({station['occupied']}/{station['capacity']} occupied, "
+#         f"{available} spaces available)"
+#     )
+
+def create_account(accounts):
+    print("\nCreate a new account")
+
+    username = input("Choose a username: ").strip()
+
+    if not username:
+        print("Username cannot be empty.")
+        return
+
+    if username in accounts:
+        print("This username already exists.")
+        return
+
+    pin = input("Choose a 4-digit PIN: ").strip()
+
+    if len(pin) != 4 or not pin.isdigit():
+        print("PIN must contain exactly four digits.")
+        return
+
+    accounts[username] = {
+        "pin": pin,
+        "balance": 0.0
+    }
+
+    print(f"Account created successfully for {username}.")
+
+
+def login(accounts):
+    username = input("Username: ").strip()
+
+    if username not in accounts:
+        print("Account not found.")
+        return None
+
+    for attempt in range(3):
+        pin = input("PIN: ").strip()
+
+        if pin == accounts[username]["pin"]:
+            print(f"\nWelcome back, {username}!")
+            return username
+
+        remaining_attempts = 2 - attempt
+        print(
+            f"Incorrect PIN. "
+            f"{remaining_attempts} attempt(s) remaining."
+        )
+
+    print("Account temporarily locked.")
+    return None
+
+
+def read_amount(prompt):
+    try:
+        amount = float(input(prompt))
+
+        if amount <= 0:
+            print("Amount must be greater than zero.")
+            return None
+
+        return amount
+
+    except ValueError:
+        print("Please enter a valid number.")
+        return None
+
+
+def account_menu(accounts, username):
+    while True:
+        print("\n1. Check balance")
+        print("2. Deposit money")
+        print("3. Withdraw money")
+        print("4. Log out")
+
+        choice = input("Select an option: ").strip()
+
+        if choice == "1":
+            balance = accounts[username]["balance"]
+            print(f"Current balance: Rs. {balance:,.2f}")
+
+        elif choice == "2":
+            amount = read_amount("Deposit amount: ")
+
+            if amount is not None:
+                accounts[username]["balance"] += amount
+                print(f"Rs. {amount:,.2f} deposited successfully.")
+
+        elif choice == "3":
+            amount = read_amount("Withdrawal amount: ")
+
+            if amount is not None:
+                balance = accounts[username]["balance"]
+
+                if amount <= balance:
+                    accounts[username]["balance"] -= amount
+                    print(f"Rs. {amount:,.2f} withdrawn successfully.")
+                else:
+                    print("Insufficient balance.")
+
+        elif choice == "4":
+            print("You have been logged out.")
+            return
+
         else:
-            return f"{station['location']} is currently full"
-
-    return "Requested medical station was not found"
+            print("Invalid option.")
 
 
-print(f"{medical_data['race']} - Medical Assistance")
+def main():
+    accounts = {
+        "demo": {
+            "pin": "1234",
+            "balance": 5000.0
+        }
+    }
 
-for request in medical_data["requests"]:
-    status = get_assistance_status(request)
-    print(
-        f"{request['runner']} ({request['problem']}): "
-        f"{status}"
-    )
+    print("=== Python Bank System ===")
 
-print("\nAid station summary:")
-for station in medical_data["aid_stations"]:
-    available = station["capacity"] - station["occupied"]
+    while True:
+        print("\n1. Create account")
+        print("2. Log in")
+        print("3. Exit")
 
-    print(
-        f"{station['location']} "
-        f"({station['occupied']}/{station['capacity']} occupied, "
-        f"{available} spaces available)"
-    )
+        choice = input("Select an option: ").strip()
+
+        if choice == "1":
+            create_account(accounts)
+
+        elif choice == "2":
+            username = login(accounts)
+
+            if username is not None:
+                account_menu(accounts, username)
+
+        elif choice == "3":
+            print("Thank you for using Python Bank.")
+            break
+
+        else:
+            print("Invalid option.")
+
+
+if __name__ == "__main__":
+    main()
 
 
 
